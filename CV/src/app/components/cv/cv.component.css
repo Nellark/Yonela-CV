@@ -1,384 +1,351 @@
-/* Professional CV Styles - Orange & Navy Blue Edition (Print-Safe) */
-
+/* ATS-Friendly CV Styling */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.cv-container {
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+  background: white;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Header */
+.cv-header {
+  border-bottom: 2px solid #2c3e50;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.cv-header h1 {
+  font-size: 28px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.contact-info {
+  margin-top: 10px;
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(3, auto) !important;
+  gap: 10px 20px !important;
+  font-size: 14px;
+  color: #555;
+}
+
+.contact-info span {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Sections */
+.cv-section {
+  margin-bottom: 30px;
+}
+
+.cv-section h2 {
+  font-size: 18px;
+  color: #2c3e50;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cv-section h3 {
+  font-size: 16px;
+  color: #34495e;
+  margin-bottom: 5px;
+}
+
+.cv-section p {
+  font-size: 14px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.skill-category {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.skill-category h3 {
+  font-size: 14px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.skill-category ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.skill-category li {
+  font-size: 13px;
+  color: #2c3e50;
+  padding-left: 15px;
+  position: relative;
+  margin-bottom: 5px;
+}
+
+.skill-category li:before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #3498db;
+}
+
+/* Experience */
+.experience-item {
+  margin-bottom: 25px;
+}
+
+.experience-header {
+  margin-bottom: 10px;
+}
+
+.experience-header h3 {
+  font-size: 16px;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+.company {
+  font-size: 14px;
+  color: #014a7a;
+  font-weight: 700;
+}
+
+.date {
+  font-size: 13px;
+  color: #546667;
+  font-style: italic;
+}
+
+.experience-item ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.experience-item li {
+  font-size: 14px;
+  color: #363636;
+  padding-left: 20px;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.experience-item li:before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #3498db;
+}
+
+/* Education */
+.education-item {
+  margin-bottom: 15px;
+}
+
+.education-item h3 {
+  font-size: 15px;
+  color: #2c3e50;
+  margin-bottom: 3px;
+}
+
+.institution {
+  font-size: 13px;
+  color: #495b5c;
+}
+
+/* Attributes */
+.attributes-list {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+.attributes-list li {
+  font-size: 14px;
+  color: #2c3e50;
+  padding-left: 20px;
+  position: relative;
+}
+
+.attributes-list li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #27ae60;
+  font-weight: bold;
+}
+
+/* References */
+.references {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.reference-item {
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.reference-item strong {
+  color: #2c3e50;
+}
+
+.reference-item span {
+  display: block;
+  font-size: 13px;
+  color: #7f8c8d;
+  margin-top: 3px;
+}
+
+/* Download Button */
+.download-btn {
+  display: block;
+  width: 200px;
+  margin: 30px auto 0;
+  padding: 12px 24px;
+  background: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.download-btn:hover {
+  background: #2980b9;
+}
+
+/* Print Styles for ATS */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
   
   body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    color: #2c3e50;
-    background-color: #efefef;
+    background: white;
+    margin: 0;
   }
   
   .cv-container {
-    max-width: 1500px;
-    margin: 20px auto;
-    background: #ffffff;
-    display: grid;
-    grid-template-columns: 250px 1fr;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-    position: relative;
-   
+    max-width: 100%;
+    padding: 20px;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
   }
   
-  /* Sidebar Styling */
-  .sidebar {
-    background: linear-gradient(180deg, #0C2D57 0%, #1E4174 100%);
-    color: #ffffff;
-    padding: 30px 25px;
+  .download-btn {
+    display: none;
   }
   
-  .sidebar h2 {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-bottom: 15px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #F26A21;
-    color: #ffffff;
+  /* Preserve layouts in print */
+  .contact-info {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-rows: repeat(3, auto) !important;
+    gap: 10px 20px !important;
   }
   
-  .sidebar h3 {
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 5px;
-    color: #f7b58f;
+  .contact-info span {
+    display: inline-flex !important;
+    align-items: center !important;
   }
   
-  .sidebar p,
-  .sidebar li {
-    font-size: 12px;
-    line-height: 1.5;
-    color: #f3f6fa;
+  .skills-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 20px !important;
   }
   
-  .sidebar ul {
-    list-style: none;
+  .attributes-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 10px !important;
   }
   
-  .sidebar ul li {
-    padding: 6px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  .references {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 20px !important;
   }
   
-  .sidebar ul li:last-child {
-    border-bottom: none;
+  /* Force page break after KEY SKILLS to start page 2 */
+  .cv-section:nth-of-type(2) {
+    page-break-after: always;
   }
   
-  /* Philosophy Section */
-  .philosophy {
-    margin: 40px auto;
-  }
-  
-  .philosophy p {
-    font-style: italic;
-    font-size: 13px;
-    color: #f7b58f;
-  }
-  
-  /* Strengths Section */
-  .strengths {
-    margin-bottom: 20px;
-   
-  }
-  
-  .strength {
-    margin-bottom: 20px;
-  
-  }
-  
-  /* Skills Section */
-  .skills ul li {
-    padding: 8px 0;
-    font-size: 11.5px;
-  
-  }
-  .skills{
-    margin: 60px auto;
-
-  }
-
-  
-  /* Main Content Styling */
-  .main {
-    padding: 40px 15px;
-    background: #ffffff;
-  }
-  
-  header {
-    border-bottom: 3px solid #0C2D57;
-    padding-bottom: 20px;
-    margin-bottom: 30px;
-    position: relative;
-  }
-  
-  header h1 {
-    font-size: 36px;
-    font-weight: 700;
-    color: #0C2D57;
-    letter-spacing: 2px;
-    margin-bottom: 5px;
-  }
-  
-  header h3 {
-    font-size: 18px;
-    font-weight: 400;
-    color: #F26A21;
-    margin-bottom: 15px;
-  }
-  
-  .contact {
-    font-size: 12px;
-    color: #5a6c7d;
-    line-height: 1.8;
-  }
-  
-  .contact p {
-    margin: 3px 0;
-  }
-  
-  .qr-code {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100px;
-    height: 100px;
-    border: 2px solid #0C2D57;
-    padding: 5px;
-    background: #ffffff;
-    margin: 100px auto;
-  }
-  
-  /* Section Headings */
-  .main h2 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #0C2D57;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin: 25px 0 15px 0;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #F26A21;
-  }
-  
-  /* Summary Section */
-  .summary p {
-    font-size: 13px;
-    line-height: 1.8;
-    color: #3d4852;
-    text-align: justify;
-  }
-  
-  /* Education Section */
-  .education {
-    margin-bottom: 20px;
-  }
-  
-  .edu-item {
-    margin-bottom: 20px;
-  }
-  
-  .edu-item h3 {
-    font-size: 15px;
-    font-weight: 600;
-    color: #1E4174;
-    margin-bottom: 5px;
-  }
-  
-  .edu-item .job-details {
-    font-size: 12px;
-    color: #5a6c7d;
-    margin-bottom: 8px;
-    font-style: italic;
-  }
-  
-  .edu-item ul {
-    margin-left: 20px;
-    margin-top: 8px;
-  
-  }
-  
-  .edu-item ul li {
-    font-size: 12px;
-    color: #3d4852;
-    line-height: 1.6;
-    margin-bottom: 4px;
-  }
-  
-  /* Experience Section */
-
-  
-  .job {
-    margin-bottom: 20px;
+  /* Ensure sections don't break awkwardly */
+  .cv-section h2 {
+    page-break-after: avoid;
     page-break-inside: avoid;
   }
   
-  .job h3 {
-    font-size: 15px;
-    font-weight: 600;
-    color: #1E4174;
-    margin-bottom: 5px;
+  .experience-item {
+    page-break-inside: avoid;
   }
   
-  .job-details {
-    font-size: 12px;
-    color: #5a6c7d;
-    margin-bottom: 8px;
-    font-style: italic;
+  .education-item {
+    page-break-inside: avoid;
   }
   
-  .location {
-    float: right;
-    color: #F26A21;
+  .skill-category {
+    page-break-inside: avoid;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cv-container {
+    padding: 20px;
   }
   
-  .job ul {
-    margin-left: 20px;
-    margin-top: 8px;
+  .contact-info {
+    flex-direction: column;
+    gap: 8px;
   }
   
-  .job ul li {
-    font-size: 12px;
-    color: #3d4852;
-    line-height: 1.6;
-    margin-bottom: 5px;
+  .skills-grid {
+    grid-template-columns: 1fr;
   }
   
-  /* References Section */
-  .references ul {
-    list-style: none;
-    margin-left: 0;
+  .attributes-list {
+    grid-template-columns: 1fr;
   }
   
-  .references ul li {
-    font-size: 12px;
-    color: #3d4852;
-    padding: 8px 0;
-    border-bottom: 1px solid #f3f6fa;
+  .references {
+    grid-template-columns: 1fr;
   }
-  
-  .references ul li:last-child {
-    border-bottom: none;
-  }
-  
-  .references strong {
-    color: #1E4174;
-    font-weight: 600;
-  }
-  
-  /* Download Button */
-  button {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: #F26A21;
-    color: #ffffff;
-    border: none;
-    padding: 12px 24px;
-    font-size: 14px;
-    font-weight: 600;
-    border-radius: 5px;
-    cursor: pointer;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: background 0.3s ease;
-    z-index: 1000;
-  }
-  
-  button:hover {
-    background: #0C2D57;
-  }
-  
-  /* Print Styles - Ensures colors are preserved */
-  @media print {
-    @page {
-      margin: 0.65cm;
-      size: A4;
-    }
-  
-    body {
-      print-color-adjust: exact;
-      -webkit-print-color-adjust: exact;
-      color-adjust: exact;
-    }
-  
-    .cv-container {
-      box-shadow: none;
-      margin: 0;
-      max-width: 100%;
-    }
-  
-    button {
-      display: none !important;
-    }
-  
-    .sidebar {
-      background: linear-gradient(180deg, #0C2D57 0%, #1E4174 100%) !important;
-      print-color-adjust: exact;
-      -webkit-print-color-adjust: exact;
-    }
-  
-    .sidebar h2,
-    .sidebar h3,
-    .sidebar p,
-    .sidebar li {
-      color: #ffffff !important;
-    }
-  
-    header h1 {
-      color: #0C2D57 !important;
-    }
-  
-    header h3 {
-      color: #F26A21 !important;
-    }
-  
-    .main h2 {
-      color: #0C2D57 !important;
-      border-bottom-color: #F26A21 !important;
-    }
-  
-    .edu-item h3,
-    .job h3 {
-      color: #1E4174 !important;
-    }
-  
-    .job {
-      page-break-inside: avoid;
-    }
-  
-    .qr-code {
-      border-color: #0C2D57 !important;
-    }
-  }
-  
-  /* Responsive Design */
-  @media screen and (max-width: 900px) {
-    .cv-container {
-      grid-template-columns: 1fr;
-      margin: 10px;
-    }
-  
-    .sidebar {
-      padding: 25px 20px;
-    }
-  
-    .main {
-      padding: 30px 25px;
-    }
-  
-    button {
-      position: static;
-      width: 100%;
-      margin: 20px 0;
-    }
-  
-    .qr-code {
-      position: static;
-      margin: 15px auto;
-      display: block;
-    }
-  }
-  
+}
